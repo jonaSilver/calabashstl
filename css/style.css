@@ -75,6 +75,10 @@ cite{display:block;margin-top:18px;font-size:18px;font-style:normal;color:var(--
 .form textarea{resize:vertical}.form input[type=date]{-webkit-appearance:none;appearance:none;height:54px;text-align:left;color-scheme:dark;cursor:pointer}.form ::-webkit-date-and-time-value{text-align:left}.form ::-webkit-calendar-picker-indicator{cursor:pointer;filter:sepia(1) saturate(4) hue-rotate(5deg)}.form .trap{position:absolute;left:-9999px}
 .form ::file-selector-button{margin-right:14px;padding:6px 14px;font:500 16px Jost,sans-serif;color:var(--black);background:var(--gold);border:0;cursor:pointer}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.small{font-size:16px}
+.form fieldset{margin:0;padding:0;border:0}.form legend{padding:0;font-weight:500}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}.quick button{min-height:44px;padding:8px 16px;font:500 16px Jost,sans-serif;color:var(--light);background:none;border:1px solid var(--rule);cursor:pointer}.quick button:hover{border-color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.days label{position:relative}.form .days input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.days span{display:grid;place-items:center;height:54px;background:var(--brown);border:1px solid var(--gold)}.days input:checked+span,.quick [aria-pressed=true]{background:var(--gold);color:var(--black);font-weight:600}.days input:focus-visible+span{outline:3px solid #fff3d0;outline-offset:3px}
 #apply-msg{min-height:26px;color:#ffd98a}
 
 footer{border-top:1px solid var(--rule);padding-block:52px 36px;font-size:17px;color:var(--soft)}
@@ -145,5 +149,5 @@ main:focus{outline:0}
 .split,.three,.foot{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}
 .first{order:-1}
 }
-@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.big,.list>div{grid-template-columns:minmax(0,1fr)}.big li{padding:10px 0}}
+@media(max-width:480px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.big,.list>div{grid-template-columns:minmax(0,1fr)}.big li{padding:10px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
