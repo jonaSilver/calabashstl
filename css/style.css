@@ -69,6 +69,14 @@ cite{display:block;margin-top:18px;font-size:18px;font-style:normal;color:var(--
 .facts{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px 24px;margin:0}.facts dt{color:var(--light)}.facts dd{margin:0}
 .text{max-width:720px}.text h2{font-size:28px;margin:36px 0 10px}
 
+.apply{align-items:start}
+.form{display:flex;flex-direction:column;gap:20px}.form label{display:block;font-weight:500}
+.form input,.form select,.form textarea{display:block;width:100%;min-height:54px;margin-top:6px;padding:12px;font:400 18px/1.45 Jost,sans-serif;color:var(--ink);background:var(--brown);border:1px solid var(--gold);border-radius:0}
+.form textarea{resize:vertical}.form .trap{position:absolute;left:-9999px}
+.form ::file-selector-button{margin-right:14px;padding:6px 14px;font:500 16px Jost,sans-serif;color:var(--black);background:var(--gold);border:0;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.small{font-size:16px}
+#apply-msg{min-height:26px;color:#ffd98a}
+
 footer{border-top:1px solid var(--rule);padding-block:52px 36px;font-size:17px;color:var(--soft)}
 .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px 56px;align-items:start}
 .foot img{width:220px}.foot ul{list-style:none;padding:0;columns:2}.foot li a,.foot p a{display:inline-block;padding:6px 0}
@@ -125,7 +133,7 @@ main:focus{outline:0}
 @keyframes roll{from{transform:translateX(-100%)}}
 @keyframes zoom{from{transform:scale(1.14)}}
 
-@media(max-width:1020px){
+@media(max-width:1140px){
 #burger{display:block}
 .top{flex-wrap:wrap}
 .menu{display:none;width:100%;flex-direction:column;align-items:stretch;border-top:1px solid var(--rule)}
@@ -137,5 +145,5 @@ main:focus{outline:0}
 .split,.three,.foot{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}
 .first{order:-1}
 }
-@media(max-width:480px){.big,.list>div{grid-template-columns:minmax(0,1fr)}.big li{padding:10px 0}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.big,.list>div{grid-template-columns:minmax(0,1fr)}.big li{padding:10px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
