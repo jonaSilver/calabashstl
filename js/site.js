@@ -99,6 +99,18 @@
   }
   if ($('smoke')) smoke($('smoke'));
 
+  // Careers form: check the resume size, and stop double sends.
+  const form = $('apply');
+  if (form) {
+    const file = $('f-file'), button = form.querySelector('button'), note = $('apply-msg');
+    form.addEventListener('submit', (e) => {
+      if (file.files[0] && file.files[0].size > 8 * 1024 * 1024) { e.preventDefault(); note.textContent = 'That resume is over 8 MB. Please choose a smaller file.'; return; }
+      if (form.dataset.preview) { e.preventDefault(); note.textContent = 'This is the preview. Applications send from the real website.'; return; }
+      button.disabled = true; button.textContent = 'Sending...';
+    });
+    addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Send application'; });
+  }
+
   const burger = $('burger'), menu = $('menu');
   if (burger) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
 })();
