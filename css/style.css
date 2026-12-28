@@ -72,7 +72,7 @@ cite{display:block;margin-top:18px;font-size:18px;font-style:normal;color:var(--
 .apply{align-items:start}
 .form{display:flex;flex-direction:column;gap:20px}.form label{display:block;font-weight:500}
 .form input,.form select,.form textarea{display:block;width:100%;min-height:54px;margin-top:6px;padding:12px;font:400 18px/1.45 Jost,sans-serif;color:var(--ink);background:var(--brown);border:1px solid var(--gold);border-radius:0}
-.form textarea{resize:vertical}.form .trap{position:absolute;left:-9999px}
+.form textarea{resize:vertical}.form input[type=date]{-webkit-appearance:none;appearance:none;height:54px;text-align:left;color-scheme:dark;cursor:pointer}.form ::-webkit-date-and-time-value{text-align:left}.form ::-webkit-calendar-picker-indicator{cursor:pointer;filter:sepia(1) saturate(4) hue-rotate(5deg)}.form .trap{position:absolute;left:-9999px}
 .form ::file-selector-button{margin-right:14px;padding:6px 14px;font:500 16px Jost,sans-serif;color:var(--black);background:var(--gold);border:0;cursor:pointer}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.small{font-size:16px}
 #apply-msg{min-height:26px;color:#ffd98a}
