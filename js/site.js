@@ -102,6 +102,10 @@
   // Careers form: check the resume size, and stop double sends.
   const form = $('apply');
   if (form) {
+    // Start date: no past days, and a tap anywhere on the field opens the calendar.
+    const start = $('f-start'), now = new Date(), two = (n) => String(n).padStart(2, '0');
+    start.min = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+    start.addEventListener('click', () => { try { start.showPicker(); } catch (err) {} });
     const file = $('f-file'), button = form.querySelector('button'), note = $('apply-msg');
     form.addEventListener('submit', (e) => {
       if (file.files[0] && file.files[0].size > 8 * 1024 * 1024) { e.preventDefault(); note.textContent = 'That resume is over 8 MB. Please choose a smaller file.'; return; }
