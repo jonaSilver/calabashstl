@@ -106,7 +106,21 @@
     const start = $('f-start'), now = new Date(), two = (n) => String(n).padStart(2, '0');
     start.min = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
     start.addEventListener('click', () => { try { start.showPicker(); } catch (err) {} });
-    const file = $('f-file'), button = form.querySelector('button'), note = $('apply-msg');
+    const file = $('f-file'), button = form.querySelector('.btn'), note = $('apply-msg');
+    // Days: tap each one, or use a shortcut. They are sent as one line, such as "Mon, Tue, Wed".
+    const days = [...form.querySelectorAll('.days input')], quick = [...form.querySelectorAll('[data-days]')];
+    const sync = () => {
+      const on = days.flatMap((d, i) => d.checked ? [i] : []);
+      $('f-daylist').value = on.map((i) => days[i].value).join(', ');
+      days[0].setCustomValidity(on.length ? '' : 'Please choose at least one day.');
+      quick.forEach((q) => q.setAttribute('aria-pressed', q.dataset.days === on.join(',')));
+    };
+    days.forEach((d) => d.addEventListener('change', sync));
+    quick.forEach((q) => q.addEventListener('click', () => {
+      const pick = q.getAttribute('aria-pressed') === 'true' ? [] : q.dataset.days.split(',');
+      days.forEach((d, i) => { d.checked = pick.includes(String(i)); }); sync();
+    }));
+    sync(); addEventListener('pageshow', sync);
     form.addEventListener('submit', (e) => {
       if (file.files[0] && file.files[0].size > 8 * 1024 * 1024) { e.preventDefault(); note.textContent = 'That resume is over 8 MB. Please choose a smaller file.'; return; }
       if (form.dataset.preview) { e.preventDefault(); note.textContent = 'This is the preview. Applications send from the real website.'; return; }
